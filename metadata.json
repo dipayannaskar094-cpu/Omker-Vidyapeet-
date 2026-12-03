@@ -1,0 +1,6 @@
+{
+  "name": "Omker Vidyapeet",
+  "description": "Student management system for Omker Vidyapeet with Admin teacher and Student portals, attendance, examinations, fees, homework, routines, notices, and CSV reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

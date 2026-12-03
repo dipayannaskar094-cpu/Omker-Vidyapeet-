@@ -1,0 +1,306 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized admin teacher registry document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID of the admin teacher." },
+        "email": { "type": "string", "description": "Lowercased verified email address." },
+        "displayName": { "type": "string", "description": "Admin teacher display name." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated user account and role/approval state keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "STUDENT"] },
+        "status": { "type": "string", "enum": ["PENDING_APPROVAL", "APPROVED", "SUSPENDED"] },
+        "invitationId": { "type": "string" },
+        "studentDocId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "className": { "type": "string" },
+        "batch": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "status", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Complete text-only student profile managed by Admin.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "fatherName": { "type": "string" },
+        "motherName": { "type": "string" },
+        "dateOfBirth": { "type": "string" },
+        "gender": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "emergencyContact": { "type": "string" },
+        "admissionDate": { "type": "string" },
+        "joiningDate": { "type": "string" },
+        "className": { "type": "string" },
+        "batch": { "type": "string" },
+        "rollNumber": { "type": "string" },
+        "currentStatus": { "type": "string", "enum": ["Active", "Inactive", "Former"] },
+        "leavingDate": { "type": "string" },
+        "leavingReason": { "type": "string" },
+        "accountStatus": { "type": "string", "enum": ["INVITED", "PENDING_APPROVAL", "ACTIVE", "DEACTIVATED"] },
+        "authUid": { "type": "string" },
+        "teacherRemarks": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "fullName", "email", "className", "batch", "currentStatus", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "Invitation": {
+      "title": "Invitation",
+      "description": "Admin-issued student invitation binding pre-registered email and Student ID to Firebase UID.",
+      "type": "object",
+      "properties": {
+        "studentDocId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "email": { "type": "string" },
+        "fullName": { "type": "string" },
+        "className": { "type": "string" },
+        "batch": { "type": "string" },
+        "status": { "type": "string", "enum": ["INVITED", "REGISTERED", "APPROVED", "REVOKED"] },
+        "claimedUid": { "type": "string" },
+        "emailVerified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentDocId", "studentId", "email", "fullName", "className", "batch", "status", "emailVerified", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily attendance record keyed deterministically by dateKey_studentDocId.",
+      "type": "object",
+      "properties": {
+        "studentDocId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentEmail": { "type": "string" },
+        "studentUid": { "type": "string" },
+        "className": { "type": "string" },
+        "batch": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "displayDate": { "type": "string" },
+        "monthKey": { "type": "string" },
+        "status": { "type": "string", "enum": ["PRESENT", "ABSENT", "LATE", "LEAVE"] },
+        "remarks": { "type": "string" },
+        "editHistory": { "type": "array" },
+        "markedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentDocId", "studentId", "studentName", "studentEmail", "className", "batch", "dateKey", "displayDate", "monthKey", "status", "markedByUid", "createdAt", "updatedAt"]
+    },
+    "Examination": {
+      "title": "Examination",
+      "description": "Examination definition created by Admin.",
+      "type": "object",
+      "properties": {
+        "examName": { "type": "string" },
+        "subject": { "type": "string" },
+        "examDate": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "className": { "type": "string" },
+        "batch": { "type": "string" },
+        "maxMarks": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examName", "subject", "examDate", "dateKey", "className", "batch", "maxMarks", "published", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Student examination marks, percentage, grade, and publication state.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string" },
+        "examName": { "type": "string" },
+        "subject": { "type": "string" },
+        "examDate": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "studentDocId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentEmail": { "type": "string" },
+        "studentUid": { "type": "string" },
+        "className": { "type": "string" },
+        "batch": { "type": "string" },
+        "maxMarks": { "type": "number" },
+        "obtainedMarks": { "type": "number" },
+        "percentage": { "type": "number" },
+        "grade": { "type": "string" },
+        "passed": { "type": "boolean" },
+        "teacherRemarks": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "examName", "subject", "examDate", "studentDocId", "studentId", "studentName", "studentEmail", "className", "batch", "maxMarks", "obtainedMarks", "percentage", "grade", "passed", "published", "createdAt", "updatedAt"]
+    },
+    "FeeRecord": {
+      "title": "FeeRecord",
+      "description": "Student fee payment and remaining due record in INR.",
+      "type": "object",
+      "properties": {
+        "studentDocId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentEmail": { "type": "string" },
+        "studentUid": { "type": "string" },
+        "className": { "type": "string" },
+        "batch": { "type": "string" },
+        "feeType": { "type": "string", "enum": ["MONTHLY", "ADMISSION", "OTHER"] },
+        "feeLabel": { "type": "string" },
+        "paymentDate": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "amountPaid": { "type": "number" },
+        "dueAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "UPI", "BANK_TRANSFER", "CARD", "OTHER"] },
+        "receiptNumber": { "type": "string" },
+        "remarks": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentDocId", "studentId", "studentName", "studentEmail", "className", "batch", "feeType", "feeLabel", "paymentDate", "dateKey", "totalAmount", "amountPaid", "dueAmount", "paymentMethod", "receiptNumber", "createdAt", "updatedAt"]
+    },
+    "Homework": {
+      "title": "Homework",
+      "description": "Batch-targeted text homework assignment.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "description": { "type": "string" },
+        "assignedDate": { "type": "string" },
+        "deadlineDate": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "batch": { "type": "string" },
+        "className": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subject", "description", "assignedDate", "deadlineDate", "dateKey", "batch", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "Text notice published to all students or a selected batch.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "targetBatch": { "type": "string" },
+        "priority": { "type": "string", "enum": ["NORMAL", "IMPORTANT", "URGENT"] },
+        "published": { "type": "boolean" },
+        "publishDate": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "targetBatch", "priority", "published", "publishDate", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "ClassRoutine": {
+      "title": "ClassRoutine",
+      "description": "Weekly timetable entry for a class/batch.",
+      "type": "object",
+      "properties": {
+        "dayOfWeek": { "type": "string" },
+        "dayOrder": { "type": "integer" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "subject": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "room": { "type": "string" },
+        "batch": { "type": "string" },
+        "className": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dayOfWeek", "dayOrder", "startTime", "endTime", "subject", "batch", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Admin audit activity log entry.",
+      "type": "object",
+      "properties": {
+        "actionType": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "displayDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actionType", "title", "description", "actorUid", "actorEmail", "displayDate", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized admin teacher documents."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User authentication profile, role, and approval status."
+    },
+    "/students/{studentDocId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student master directory."
+    },
+    "/invitations/{invitationId}": {
+      "schema": { "$ref": "#/entities/Invitation" },
+      "description": "Pre-registered student email invitations."
+    },
+    "/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily attendance records keyed by dateKey_studentDocId."
+    },
+    "/examinations/{examId}": {
+      "schema": { "$ref": "#/entities/Examination" },
+      "description": "Examinations created by Admin."
+    },
+    "/results/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Student exam results keyed by examId_studentDocId."
+    },
+    "/fees/{feeId}": {
+      "schema": { "$ref": "#/entities/FeeRecord" },
+      "description": "Student fee payment records in INR."
+    },
+    "/homework/{homeworkId}": {
+      "schema": { "$ref": "#/entities/Homework" },
+      "description": "Homework assignments per batch."
+    },
+    "/notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/Notice" },
+      "description": "School and batch notices."
+    },
+    "/class_routines/{routineId}": {
+      "schema": { "$ref": "#/entities/ClassRoutine" },
+      "description": "Weekly timetable entries."
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Admin audit trail logs."
+    }
+  }
+}
